@@ -1,0 +1,20 @@
+{
+  "name": "mini-erp-crm-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mini ERP + CRM Operations Portal",
+  "scripts": {
+    "setup": "npm run setup:backend && npm run setup:frontend",
+    "setup:backend": "cd backend && npm install",
+    "setup:frontend": "cd frontend && npm install",
+    "db:generate": "cd backend && npx prisma generate",
+    "db:push": "cd backend && npx prisma db push",
+    "db:seed": "cd backend && npm run seed",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "build": "cd backend && npm run build && cd ../frontend && npm run build"
+  },
+  "keywords": ["erp", "crm", "sales-challan", "inventory", "express", "react", "typescript", "prisma"],
+  "author": "",
+  "license": "ISC"
+}

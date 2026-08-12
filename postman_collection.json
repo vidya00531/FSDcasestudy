@@ -1,0 +1,388 @@
+{
+  "info": {
+    "name": "Mini ERP + CRM Operations Portal — API Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Complete API collection for Mini ERP + CRM Operations Portal. Import this file into Postman and set the {{base_url}} and {{token}} variables."
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5000/api",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login - Admin",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"admin@company.com\", \"password\": \"Admin@123\"}"
+            },
+            "url": "{{base_url}}/auth/login",
+            "description": "Login as Admin. Copy the token and set it in the {{token}} variable."
+          }
+        },
+        {
+          "name": "Login - Sales",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"sales@company.com\", \"password\": \"Sales@123\"}"
+            },
+            "url": "{{base_url}}/auth/login"
+          }
+        },
+        {
+          "name": "Login - Warehouse",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"warehouse@company.com\", \"password\": \"Warehouse@123\"}"
+            },
+            "url": "{{base_url}}/auth/login"
+          }
+        },
+        {
+          "name": "Login - Accounts",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"accounts@company.com\", \"password\": \"Accounts@123\"}"
+            },
+            "url": "{{base_url}}/auth/login"
+          }
+        },
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/auth/profile"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Get Dashboard Metrics",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/dashboard"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "Get All Customers (paginated)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{base_url}}/customers?page=1&limit=10&search=&status=&customerType=",
+              "host": ["{{base_url}}"],
+              "path": ["customers"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "search", "value": "" },
+                { "key": "status", "value": "" },
+                { "key": "customerType", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Customer By ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/customers/CUSTOMER_ID_HERE"
+          }
+        },
+        {
+          "name": "Create Customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Vikram Singh\",\n  \"businessName\": \"VS Wholesale Traders\",\n  \"mobileNumber\": \"+919811223366\",\n  \"email\": \"vikram@vswholesale.com\",\n  \"gstNumber\": \"07CCCCC3333C1Z5\",\n  \"customerType\": \"WHOLESALE\",\n  \"address\": \"Shop 45, Nehru Place, New Delhi 110019\",\n  \"status\": \"LEAD\",\n  \"notes\": \"Interested in electronics bulk orders\"\n}"
+            },
+            "url": "{{base_url}}/customers"
+          }
+        },
+        {
+          "name": "Update Customer",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Vikram Singh\",\n  \"businessName\": \"VS Wholesale Traders Pvt Ltd\",\n  \"mobileNumber\": \"+919811223366\",\n  \"email\": \"vikram@vswholesale.com\",\n  \"customerType\": \"WHOLESALE\",\n  \"address\": \"Shop 45, Nehru Place, New Delhi 110019\",\n  \"status\": \"ACTIVE\",\n  \"notes\": \"Converted from lead. Regular order expected.\"\n}"
+            },
+            "url": "{{base_url}}/customers/CUSTOMER_ID_HERE"
+          }
+        },
+        {
+          "name": "Add Customer Follow-up Note",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"note\": \"Called today. Customer requested Q4 pricing sheet. Promised callback.\",\n  \"followUpDate\": \"2026-09-01\"\n}"
+            },
+            "url": "{{base_url}}/customers/CUSTOMER_ID_HERE/follow-ups"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Get All Products (paginated)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{base_url}}/products?page=1&limit=10&search=&lowStock=false",
+              "host": ["{{base_url}}"],
+              "path": ["products"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "search", "value": "" },
+                { "key": "lowStock", "value": "false" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Low Stock Products Only",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/products?lowStock=true&limit=100"
+          }
+        },
+        {
+          "name": "Get Product By ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/products/PRODUCT_ID_HERE"
+          }
+        },
+        {
+          "name": "Create Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productName\": \"HD Webcam 1080p\",\n  \"sku\": \"CAM-1080\",\n  \"category\": \"Electronics\",\n  \"unitPrice\": 1499.00,\n  \"currentStock\": 30,\n  \"minimumStockAlertQuantity\": 10,\n  \"warehouseLocation\": \"Rack D-05\"\n}"
+            },
+            "url": "{{base_url}}/products"
+          }
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productName\": \"HD Webcam 1080p Pro\",\n  \"sku\": \"CAM-1080\",\n  \"category\": \"Electronics\",\n  \"unitPrice\": 1699.00,\n  \"currentStock\": 30,\n  \"minimumStockAlertQuantity\": 5,\n  \"warehouseLocation\": \"Rack D-05\"\n}"
+            },
+            "url": "{{base_url}}/products/PRODUCT_ID_HERE"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Stock Movements",
+      "item": [
+        {
+          "name": "Get All Stock Movements",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{base_url}}/stock-movements?page=1&limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["stock-movements"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Filter Movements by Type (OUT)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/stock-movements?movementType=OUT&limit=20"
+          }
+        },
+        {
+          "name": "Record Manual Stock IN",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": \"PRODUCT_ID_HERE\",\n  \"quantityChanged\": 50,\n  \"movementType\": \"IN\",\n  \"reason\": \"Purchase Order #PO-2026-456 - Received from supplier ABC Corp\"\n}"
+            },
+            "url": "{{base_url}}/stock-movements"
+          }
+        },
+        {
+          "name": "Record Manual Stock OUT (damage)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": \"PRODUCT_ID_HERE\",\n  \"quantityChanged\": 2,\n  \"movementType\": \"OUT\",\n  \"reason\": \"Warehouse damage report DR-2026-012 — Items damaged in storage. Written off.\"\n}"
+            },
+            "url": "{{base_url}}/stock-movements"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sales Challans",
+      "item": [
+        {
+          "name": "Get All Challans",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{base_url}}/challans?page=1&limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["challans"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Confirmed Challans Only",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/challans?status=CONFIRMED"
+          }
+        },
+        {
+          "name": "Get Challan By ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/challans/CHALLAN_ID_HERE"
+          }
+        },
+        {
+          "name": "Create Draft Challan",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": \"CUSTOMER_ID_HERE\",\n  \"status\": \"DRAFT\",\n  \"items\": [\n    { \"productId\": \"PRODUCT_ID_1_HERE\", \"quantity\": 3 },\n    { \"productId\": \"PRODUCT_ID_2_HERE\", \"quantity\": 2 }\n  ]\n}"
+            },
+            "url": "{{base_url}}/challans",
+            "description": "Creates a DRAFT challan. Stock is NOT reduced at this step."
+          }
+        },
+        {
+          "name": "Create Confirmed Challan (atomic stock deduct)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": \"CUSTOMER_ID_HERE\",\n  \"status\": \"CONFIRMED\",\n  \"items\": [\n    { \"productId\": \"PRODUCT_ID_1_HERE\", \"quantity\": 3 }\n  ]\n}"
+            },
+            "url": "{{base_url}}/challans",
+            "description": "Confirms challan atomically. Stock is validated and deducted within a DB transaction. Returns 400 with details if stock is insufficient."
+          }
+        },
+        {
+          "name": "Confirm Draft Challan (by ID)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/challans/CHALLAN_ID_HERE/confirm",
+            "description": "Confirms an existing DRAFT challan. Atomically validates stock and deducts. Returns 400 if stock is insufficient."
+          }
+        },
+        {
+          "name": "Cancel Challan",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/challans/CHALLAN_ID_HERE/cancel",
+            "description": "Cancels a DRAFT or CONFIRMED challan. If CONFIRMED, stock is atomically restored and IN stock movement records are created."
+          }
+        }
+      ]
+    }
+  ]
+}
